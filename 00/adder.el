@@ -1,66 +1,61 @@
 #!/usr/bin/env -S emacs -l ert -f ert-run-tests-batch-and-exit --script
 ;;; -*- lexical-binding: t -*-
-;;; adder takes two natural fixnums and returns their sum if it is a fixnum,
-;;; nil otherwise. Returns nil if any of the parameters isn't a natural fixnum.
+;;; adder.el --- Addition function based on bitwise operations.
 
-;; Emacs-lisp Recursion Testing
-(require 'ert)
 
+;;; Commentary:
+;; 
+
+;;; Code:
 ;; Tool functions:
 (defun nonzerop (number)
-  "nonzerop is the negation of zerop"
+  "Return t if NUMBER is nonzero."
   (not (zerop number)))
 
-(defun carryflagp (bit1t bit2t carryflag)
-  "carryflagp computes the next carry-flag when computing the sum of two bits\
- and a previous carryflag. It expects 3 boolean parameters and returns a\
- boolean. It will return t if and only if at least two parameters are t.\
- nil otherwise."
-  (or (and bit1t bit2t)
-	  (and carryflag (or bit1t bit2t))))
+(defun getcf (bit1 bit2 cf)
+  "Get new carry flag after binary sum of BIT1 and BIT2 given CF."
+  (or (and bit1 bit2)
+	  (and cf (or bit1 bit2))))
 
-(defun currentbittp (bit1t bit2t carryflag)
-  "currentbittp computes the value of the sum of two bits and a carry flag.\
- It expects 3 boolean parameters and returns a boolean. It will return t if\
- and only if the number of t parameters is odd. nil otherwise."
-  (xor (xor bit1t bit2t) carryflag))
+(defun getresbit (bit1 bit2 cf)
+  "Get state of bit after binary sum of BIT1 and BIT2 given CF."
+  (xor (xor bit1 bit2) cf))
 
-;; Adder function:
-(defun adder (natfixnum-1 natfixnum-2)
-  "adder is a simple addition function based on bitwise operations.\
- It expects two natural fixnums as parameters and returns the sum\
- if it's a fixnum or nil if it's a bignum. It also returns nil if one\
- of the parameters isn't a natural fixnum."
-  ;; Checking arguments types.
-  (if (and (fixnump natfixnum-1)
-		   (natnump natfixnum-1)
-		   (fixnump natfixnum-2)
-		   (natnump natfixnum-2))
-	  ;; If neither is zero, we compute.
-	  (if (and (nonzerop natfixnum-1) (nonzerop natfixnum-2))
-		  ;; We use a named-let for recursion.
-		  (named-let adder-rec ((carryflag nil) (mask 1))
-			;; We set a few local variables in that let.
-			(let* ((currentbit1 (nonzerop (logand mask natfixnum-1)))
-				   (currentbit2 (nonzerop (logand mask natfixnum-2)))
-				   (nextmask (lsh mask 1))
-				   (nextcarryflag (carryflagp currentbit1 currentbit2 carryflag))
-				   (currentbit (currentbittp currentbit1 currentbit2 carryflag)))
-			  ;; The mask becoming a bignum is the end condition.
-			  (if (fixnump nextmask)
-				  ;; Still bits to process.
-				  (let ((rest (adder-rec nextcarryflag nextmask)))
-					(if currentbit (logior rest mask) rest))
-				;; Last bit to process.
-				(if nextcarryflag nil (if currentbit mask 0)))))
-		;; If one of the arguments is zero, return to the other one.
-		(if (zerop natfixnum-1)
-			natfixnum-2
-		  natfixnum-1))
-	;; In case of type error, return nil.
+;; Adder function.
+(defun adder (natnum1 natnum2)
+  "Return sum of NATNUM1 and NATNUM2."
+  ;; Type checking (both numbers must be natural fixnums).
+  (if (and (natnump natnum1) (natnump natnum2))
+	  ;; named-let for recursion.
+	  (named-let adder-rec ((natnum1 natnum1)
+							(natnum2 natnum2)
+							(cf nil))
+		;; Checking if computing can be done in a simpler way:
+		;; If one of the numbers is 0 (and the carry flag isn't set)
+		;; then we can simply return the other number.
+		(if (or (and (nonzerop natnum1) (nonzerop natnum2)) cf)
+			;; Computation is still necessary. We set up local variables.
+			(let* ((rightshiftednum1 (lsh natnum1 -1))
+				   (rightshiftednum2 (lsh natnum2 -1))
+				   (bit1 (nonzerop (logand natnum1 1)))
+				   (bit2 (nonzerop (logand natnum2 1)))
+				   (nextcf (getcf bit1 bit2 cf))
+				   (currentresultbit (getresbit bit1 bit2 cf))
+				   (rest (adder-rec rightshiftednum1 rightshiftednum2 nextcf)))
+			  ;; Local variable containing left shifting ot the rest by 1
+			  ;; bit.
+			  (let ((leftshiftedrest (lsh rest 1)))
+				;; Checking if the current bit is 1.
+				(if currentresultbit
+					(logior 1 leftshiftedrest)
+				  leftshiftedrest)))
+		  ;; If one is zero and cf is nil, return the non-zero num
+		  ;; This is the end condition for recursion.
+		  (if (zerop natnum1) natnum2 natnum1)))
+	;; In case of incorrect type (not a positive or zero fixnum), return nil.
 	nil))
 
-;; Tests:
+;;; Tests:
 ;; The current tests can be run by simply executing this script.
 ;; But it can also be run from the shell with the following command:
 ;; `emacs -batch -l ert -l adder.el -f ert-run-tests-batch-and-exit`
@@ -68,25 +63,25 @@
   (should (nonzerop 1))
   (should (not (nonzerop 0))))
 
-(ert-deftest carryflagp-test ()
-  (should (not (carryflagp nil nil nil)))
-  (should (not (carryflagp nil nil t)))
-  (should (not (carryflagp nil t nil)))
-  (should (carryflagp nil t t))
-  (should (not (carryflagp t nil nil)))
-  (should (carryflagp t nil t))
-  (should (carryflagp t t nil))
-  (should (carryflagp t t t)))
+(ert-deftest getcf-test ()
+  (should (not (getcf nil nil nil)))
+  (should (not (getcf nil nil t)))
+  (should (not (getcf nil t nil)))
+  (should (getcf nil t t))
+  (should (not (getcf t nil nil)))
+  (should (getcf t nil t))
+  (should (getcf t t nil))
+  (should (getcf t t t)))
 
-(ert-deftest currentbittp-test ()
-  (should (not (currentbittp nil nil nil)))
-  (should (currentbittp nil nil t))
-  (should (currentbittp nil t nil))
-  (should (not (currentbittp nil t t)))
-  (should (currentbittp t nil nil))
-  (should (not (currentbittp t nil t)))
-  (should (not (currentbittp t t nil)))
-  (should (currentbittp t t t)))
+(ert-deftest getresbit-test ()
+  (should (not (getresbit nil nil nil)))
+  (should (getresbit nil nil t))
+  (should (getresbit nil t nil))
+  (should (not (getresbit nil t t)))
+  (should (getresbit t nil nil))
+  (should (not (getresbit t nil t)))
+  (should (not (getresbit t t nil)))
+  (should (getresbit t t t)))
 
 (ert-deftest adder-test ()
   (should (= (adder 0 0) 0))
@@ -100,9 +95,13 @@
   (should (= (adder 0 most-positive-fixnum) most-positive-fixnum))
   (should (= (adder (- most-positive-fixnum 1) 1) most-positive-fixnum))
   (should (= (adder 1 (- most-positive-fixnum 1)) most-positive-fixnum))
+  (should (= (adder 1 most-positive-fixnum) (+ most-positive-fixnum 1)))
+  (should (= (adder most-positive-fixnum 1) (+ most-positive-fixnum 1)))
+  (should (= (adder most-positive-fixnum 123456789)
+			 (+ most-positive-fixnum 123456789)))
   (should (null (adder 0 -1)))
-  (should (null (adder -1 0)))
-  (should (null (adder 1 most-positive-fixnum)))
-  (should (null (adder most-positive-fixnum 1))))
+  (should (null (adder -1 0))))
 
 (provide 'adder)
+
+;;; adder.el ends here
