@@ -1,1 +1,1 @@
-../00/adder.el
+../ex00/adder.el

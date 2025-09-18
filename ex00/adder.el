@@ -8,6 +8,9 @@
 ;;   both.
 ;; - Emacs>=30 (named-let)
 
+;; Requirements:
+(require 'ert)
+
 ;;; Code:
 ;; Tool functions:
 (defun nonzerop (number)

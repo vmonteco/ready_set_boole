@@ -13,14 +13,14 @@
 ;; Adder is supposed to signal a wrong-type-argument error if it doesn't
 ;; receive a natural number.
 
-(defun adder-example (natfixnum-1 natfixnum-2)
+(defun adder-example (a b)
   "Demonstrate adder with the provided parameters."
   (message
    (format "Calling adder with parameters %s and %s resulted in: %s."
-		   natfixnum-1
-		   natfixnum-2
+		   a
+		   b
 		   (condition-case var
-			   (adder natfixnum-1 natfixnum-2)
+			   (adder a b)
 			 (wrong-type-argument (format "%s: %s" (car var) (cdr var)))))))
 
 (defun main ()
