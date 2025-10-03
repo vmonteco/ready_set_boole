@@ -2,7 +2,7 @@
 ;;; -*- lexical-binding: t -*-
 ;;; main.el --- Demonstrate eval-formula.
 
-;; Edit load-path to make adder.el usable from here.
+;; Edit load-path to make eval-formula.el usable from here.
 (add-to-list 'load-path (file-name-directory (file-truename load-file-name)))
 
 ;; Requirements:
