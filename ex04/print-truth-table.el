@@ -122,7 +122,43 @@
   (should (equal (make-header (cons (list (cons ?A nil)
 										  (cons ?B nil))
 									nil))
-				 "| A | B | = |\n|---|---|---|\n")))
+				 (concat "| A | B | = |\n"
+						 "|---|---|---|\n"))))
+
+(ert-deftest make-truth-table ()
+  (should-error (make-truth-table ""))
+  (should-error (make-truth-table "AA"))
+  (should (equal (make-truth-table "A")
+				 (concat "| A | = |\n"
+						 "|---|---|\n"
+						 "| 0 | 0 |\n"
+						 "| 1 | 1 |\n")))
+  (should (equal (make-truth-table "A!")
+				 (concat "| A | = |\n"
+						 "|---|---|\n"
+						 "| 0 | 1 |\n"
+						 "| 1 | 0 |\n"))))
+  (should (equal (make-truth-table "AB&")
+				 (concat "| A | B | = |\n"
+						 "|---|---|---|\n"
+						 "| 0 | 0 | 0 |\n"
+						 "| 0 | 1 | 0 |\n"
+						 "| 1 | 0 | 0 |\n"
+						 "| 1 | 1 | 1 |\n")))
+  (should (equal (make-truth-table "AB|")
+				 (concat "| A | B | = |\n"
+						 "|---|---|---|\n"
+						 "| 0 | 0 | 0 |\n"
+						 "| 0 | 1 | 1 |\n"
+						 "| 1 | 0 | 1 |\n"
+						 "| 1 | 1 | 1 |\n")))
+  (should (equal (make-truth-table "AB^")
+				 (concat "| A | B | = |\n"
+						 "|---|---|---|\n"
+						 "| 0 | 0 | 0 |\n"
+						 "| 0 | 1 | 1 |\n"
+						 "| 1 | 0 | 1 |\n"
+						 "| 1 | 1 | 0 |\n"))))
 
 (provide 'print-truth-table)
 
