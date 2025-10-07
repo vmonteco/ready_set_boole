@@ -51,22 +51,25 @@
 				  (concat "|---" (horizontal-line (- len 1)))
 				"|---|\n")))))
 
-;; (defun increment-binary-variables (varlist)
-;; 	 ""
-;; 	 (named-let increment-binary-variables-rec ((varlist varlist)
-;; 												(cf nil))
-;; 	   (if (length> varlist 0)
-;; 		   (let* ((varlist-head (car varlist))
-;; 				  (varlist-tail (cdr varlist)))
-;; 				  (
-
-;; 	 (if (lenght> varlist 0)
-;; 	 (named-let increment-binary-variables-rec ((varlist-head (car varlist))
-;; 												(varlist-tail (cdr varlist)))
-;; 	   (if (length> varlist-tail 0)
-;; 		   ()
-;; 		 (list (cons (car varlist-head))))
-
+(defun increment-binary-variables (varlist)
+  ""
+  (let ((result
+		 (named-let inc-rec ((varlist varlist))
+		   (if (length> varlist 0)
+			   (let* ((varlist-head (car varlist))
+					  (varlist-tail (cdr varlist))
+					  (cur-symbol (car varlist-head))
+					  (cur-value (cdr varlist-head))
+					  (prev (inc-rec varlist-tail))
+					  (prev-varlist (car prev))
+					  (carry-flag (cdr prev))
+					  (next-carry-flag (and carry-flag cur-value))
+					  (new-value (xor carry-flag cur-value))
+					  (new-cons (cons cur-symbol new-value)))
+				 (cons (append (list new-cons) prev-varlist)
+					   next-carry-flag))
+			 (cons () t)))))
+	(car result)))
 
 ;; (defun make-lines (struct)
 ;;   (named-let ((bools alist))
@@ -144,22 +147,32 @@
 						 "|---|---|---|\n"))))
 
 (ert-deftest increment-binary-variables-test ()
-  :expected-result :failed
-  (sould (equal (increment-binary-variables-test ()) ())))
-;;   (should (equal (increment-binary-variables nil) nil))
-;;   (should (equal (increment-binary-variables (list (cons 'A nil)))
-;; 				 (list (cons 'A t))))
-;;   (should (equal (increment-binary-variables
-;; 				  (list
-;; 				   (cons 'A nil)
-;; 				   (const 'B nil)))
-;; 				 (list (cons 'A nil) (cons 'B t))))
-;;   (should (equal (increment-binary-variables
-;; 				  (list
-;; 				   (cons 'A nil)
-;; 				   (cons 'B t)))
-;; 				 (list (cons 'A t) (cons 'B nil)))))
-
+  (should (equal (increment-binary-variables ()) ()))
+  (should (equal (increment-binary-variables
+				  (list
+				   (cons 'A nil)))
+				 (list (cons 'A t))))
+  (should (equal (increment-binary-variables
+				  (list
+				   (cons 'A nil)
+				   (cons 'B nil)))
+				 (list
+				  (cons 'A nil)
+				  (cons 'B t))))
+  (should (equal (increment-binary-variables
+				  (list
+				   (cons 'A nil)
+				   (cons 'B t)))
+				 (list
+				  (cons 'A t)
+				  (cons 'B nil))))
+  (should (equal (increment-binary-variables
+				  (list
+				   (cons 'A t)
+				   (cons 'B nil)))
+				 (list
+				  (cons 'A t)
+				  (cons 'B t)))))
 
 (ert-deftest make-truth-table ()
   :expected-result :failed
