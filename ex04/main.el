@@ -11,27 +11,37 @@
 ;;; Code:
 (defun print-truth-table-example (formula)
   "Demonstrate eval-formula on FORMULA."
-  (message "For the formula formula <%s>, print-truth-table output is:\n")
+  (message (format "For the formula %s, print-truth-table output is:\n" formula))
   (condition-case var
 	  (print-truth-table formula)
 	('invalid-formula-error (message (format "%s: %s" (car var) (cdr var))))))
 
 (defun main ()
-  (print-truth-table-example "A")
-  (print-truth-table-example "B")
-  (print-truth-table-example "A!")
-  (print-truth-table-example "AB|")
-  (print-truth-table-example "AB&")
-  (print-truth-table-example "AB^")
-  (print-truth-table-example "AB>")
-  (print-truth-table-example "AB=")
-  (print-truth-table-example "")
-  (print-truth-table-example "AB")
-  (print-truth-table-example "!")
-  (print-truth-table-example "^")
-  (print-truth-table-example "A^")
-  (print-truth-table-example "a")
-  (print-truth-table-example "."))
+  "Without argument, main will provide some examples.  \
+With arguments it will loop over argument and successively treat them."
+  (if (length> command-line-args-left 0)
+	  (named-let main-rec ((args command-line-args-left))
+		(if args
+			(let ((head (car args))
+				  (tail (cdr args)))
+			  (progn (print-truth-table-example head)
+					 (main-rec tail)))))
+	(progn
+	  (print-truth-table-example "A")
+	  (print-truth-table-example "B")
+	  (print-truth-table-example "A!")
+	  (print-truth-table-example "AB|")
+	  (print-truth-table-example "AB&")
+	  (print-truth-table-example "AB^")
+	  (print-truth-table-example "AB>")
+	  (print-truth-table-example "AB=")
+	  (print-truth-table-example "")
+	  (print-truth-table-example "AB")
+	  (print-truth-table-example "!")
+	  (print-truth-table-example "^")
+	  (print-truth-table-example "A^")
+	  (print-truth-table-example "a")
+	  (print-truth-table-example "."))))
 
 (provide 'main)
 
