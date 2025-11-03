@@ -1,3 +1,7 @@
+[Exercise 01 - Multiplier >>>](../ex01)
+
+---
+
 # Exercise 00 - Adder
 
 For this exercise I implemented a [CLA (Carry Lookahead Adder)](https://en.wikipedia.org/wiki/Carry-lookahead_adder).
@@ -372,3 +376,7 @@ Here's the initial situation:
 		<td>$0$ $1$ $1$ $1$ $1$ $0$ $0$ $0$</td>
 	</tr>
 </table>
+
+---
+
+[Exercise 01 - Multiplier >>>](../ex01)

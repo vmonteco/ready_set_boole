@@ -1,3 +1,7 @@
+[<<< Exercise 03 - Boolean evaluation](../ex03) --- [Exercise 05 - Negation Normal Form >>>](../ex05)
+
+---
+
 # Exercise 04 - Truth table
 
 A truth table will look like this:
@@ -103,3 +107,7 @@ The overall complexity is the sum of the complexities of its steps.
 Which is a sum of complexities that are dominated by $2^n$ to the infinite.
 
 Therefore, the overall complexity is $O(2^n)$.
+
+---
+
+[<<< Exercise 03 - Boolean evaluation](../ex03) --- [Exercise 05 - Negation Normal Form >>>](../ex05)

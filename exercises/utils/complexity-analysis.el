@@ -1,12 +1,5 @@
 #!/usr/bin/env -S emacs -l ert -f foo -Q --script
 ;;; -*- lexical-binding: t -*-
-#!/usr/bin/env -S emacs -l ert -f ert-run-tests-batch-and-exit -Q --script
-
-;; #!/usr/bin/env nix-shell
-;; ;;; -*- lexical-binding: t -*-
-;; #! nix-shell -i "emacs -l ert -f ert-run-tests-batch-and-exit -Q --script" --pure
-;; #! nix-shell -p emacs
-;; #! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/a0374025a863d007d98e3297f6aa46cc3141c2f0.tar.gz
 
 ;;; complexity-analysis.el --- A complexity analysis tool.
 ;; Requirements:

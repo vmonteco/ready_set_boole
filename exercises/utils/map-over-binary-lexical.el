@@ -1,12 +1,21 @@
-#!/usr/bin/env nix-shell
+#!/usr/bin/env -S emacs -l ert -f ert-run-tests-batch-and-exit -Q --script
 ;;; -*- lexical-binding: t -*-
-#! nix-shell -i "emacs -l ert -f ert-run-tests-batch-and-exit -Q --script" --pure
-#! nix-shell -p emacs
-#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/a0374025a863d007d98e3297f6aa46cc3141c2f0.tar.gz
 
 ;;; map-over-binary-lexical.el --- Iteration over boolean combinations.
 
+;; Edit load-path to make dependencies usable from here.
+;; This is neceessary for using 'require on libraries that
+;; aren't in a 'load-path member.
+
+;; Grant access to current directory content (utils):
+(add-to-list 'load-path
+			 (file-name-directory
+			  (file-truename load-file-name)))
+
 ;; Requirements:
+(require 'boolexp)
+(require 'vars-from-boolexps)
+(require 'check-functions-generators)
 (require 'ert)
 
 ;;; Code:
@@ -22,7 +31,7 @@
 	  (if (cdr (car lexical))
 		  (can-increment-lexical-p (cdr lexical))
 		t)
-	nil))
+nil))
 
 (defun increment-lexical (lexical)
   "Increment LEXICAL (by boolean values of its components)."
@@ -56,15 +65,30 @@ boolean value as its cdr for each element e of VARS."
 				(make-lexical-combinations-rec (increment-lexical lexical)))
 	  (list lexical))))
 
+(defun check-all-combinations (function vars)
+  "Return nil if for any of the lexical combinations of VARS, FUNCTION returns nil.
+Return non-nil otherwise.
+
+Stops evaluation when FUNCTION returns nil for one of the combinations of VARS."
+  (named-let check-all-combinations-rec
+	  ((lexical (make-initial-lexical-from-vars vars)))
+	(let ((current-result (funcall function lexical)))
+	  (if (can-increment-lexical-p lexical)
+		  (and current-result (check-all-combinations-rec (increment-lexical lexical)))
+		current-result))))
+
 (defun map-over-binary-lexical (function vars)
-  "MAP on every bin combination derived from VARS applying FUNCTION.
+  "Map on every binary combination derived from VARS applying FUNCTION.
 
 FUNCTION must expect a lexical, which is a list of conses having an element of
 VARS as its car and an associated boolean as its cdr."
   (if vars
-	  (let ((combinations (make-lexical-combinations vars)))
-		(mapcar function combinations))
-	nil))
+	  (named-let map-over-binary-lexical-rec
+		  ((lexical (make-initial-lexical-from-vars vars)))
+		(if (can-increment-lexical-p lexical)
+			(cons (funcall function lexical)
+				  (map-over-binary-lexical-rec (increment-lexical lexical)))
+		  (list (funcall function lexical))))))
 
 ;; Tests:
 (ert-deftest make-initial-lexical-from-vars-test ()
@@ -223,6 +247,43 @@ VARS as its car and an associated boolean as its cdr."
   (should (can-increment-lexical-p (list (cons 'A nil) (cons 'B t))))
   (should (can-increment-lexical-p (list (cons 'A t) (cons 'B nil))))
   (should-not (can-increment-lexical-p (list (cons 'A t) (cons 'B t)))))
+
+(ert-deftest check-all-combinations-test ()
+  (cl-macrolet ((check-all-combinations-testcase (func formula)
+				  `(let ((boolexp (formula-to-boolexp ,formula)))
+					 (check-all-combinations
+					  (,func boolexp)
+					  (vars-from-boolexp boolexp)))))
+	(should-not (check-all-combinations-testcase
+				 check-truth-function-generator
+				 "0"))
+	(should (check-all-combinations-testcase
+			 check-falseness-function-generator
+			 "0"))
+	(should (check-all-combinations-testcase
+			 check-truth-function-generator
+			 "1"))
+	(should-not (check-all-combinations-testcase
+				 check-falseness-function-generator
+				 "1"))
+	(should-not (check-all-combinations-testcase
+				 check-truth-function-generator
+				 "0A&"))
+	(should (check-all-combinations-testcase
+			 check-falseness-function-generator
+			 "0A&"))
+	(should-not (check-all-combinations-testcase
+				 check-truth-function-generator
+				 "A!A&"))
+	(should (check-all-combinations-testcase
+			 check-falseness-function-generator
+			 "A!A&"))
+	(should-not (check-all-combinations-testcase
+				 check-truth-function-generator
+				 "A!A&B|"))
+	(should-not (check-all-combinations-testcase
+				 check-falseness-function-generator
+				 "A!A&B|"))))
 
 (ert-deftest map-over-binary-lexical-test ()
   (should (equal (map-over-binary-lexical #'identity ()) ()))

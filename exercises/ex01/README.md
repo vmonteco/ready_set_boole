@@ -1,3 +1,7 @@
+[<<< Exercise 00 - Adder](../ex00) --- [Exercise 02 - Gray code >>>](../ex02)
+
+---
+
 # Exercise 01 - Multiplier
 
 ## Principle:
@@ -48,3 +52,7 @@ Let's multiply 1101 and 101:
 -------------
      10001111
 ```
+
+---
+
+[<<< Exercise 00 - Adder](../ex00) --- [Exercise 02 - Gray code >>>](../ex02)

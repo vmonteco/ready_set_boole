@@ -41,7 +41,7 @@
 
 (defun main ()
   "Without argument, main will provide some examples.  \
-With arguments it will loop over argument and successively treat them."
+With arguments it will loop over arguments and successively treat them."
   (if (length> command-line-args-left 0)
       (named-let main-rec ((args command-line-args-left))
 		(if args

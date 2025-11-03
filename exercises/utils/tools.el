@@ -1,8 +1,5 @@
-#!/usr/bin/env nix-shell
+#!/usr/bin/env -S emacs -l ert -f ert-run-tests-batch-and-exit -Q --script
 ;;; -*- lexical-binding: t -*-
-#! nix-shell -i "emacs -l ert -f ert-run-tests-batch-and-exit -Q --script" --pure
-#! nix-shell -p emacs
-#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/a0374025a863d007d98e3297f6aa46cc3141c2f0.tar.gz
 
 ;;; tools.el --- A library of tool functions.
 ;; Requirements:

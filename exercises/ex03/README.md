@@ -1,3 +1,7 @@
+[<<< Exercise 02 - Gray code](../ex02) --- [Exercise 04 - Truth table >>>](../ex04)
+
+---
+
 # Exercise 03 - Boolean evaluation
 
 Here, no need for a tree structure thanks to the Reverse Polish Notation:
@@ -34,3 +38,7 @@ Initially, the stored booleans list is empty.
 5. `s` is now an empty string, there's 1 boolean in `l` so we return it.
 
    => `true`.
+
+---
+
+[<<< Exercise 02 - Gray code](../ex02) --- [Exercise 04 - Truth table >>>](../ex04)

@@ -1,4 +1,8 @@
-# Ex02 - Gray code
+[<<< Exercise 01 - Multiplier](../ex01) --- [Exercise 03 - Boolean evaluation >>>](../ex03)
+
+---
+
+# Exercise 02 - Gray code
 This exercise is about writing a function taking a natural integer n, and returning its associated Gray code value.
 
 ## Gray code table for 32 first integers:
@@ -68,3 +72,7 @@ But something like:
 	(logxor (lsh natnum -1) natnum))
 ```
 also works and is even simpler.
+
+---
+
+[<<< Exercise 01 - Multiplier](../ex01) --- [Exercise 03 - Boolean evaluation >>>](../ex03)

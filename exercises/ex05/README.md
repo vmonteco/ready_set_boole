@@ -1,3 +1,7 @@
+[<<< Exercise 04 - Truth table](../ex04) --- [Exercise 06 - Conjunctive Normal Form >>>](../ex06)
+
+---
+
 # Exercise 05 - Negation Normal Form
 
 A [_Negation Normal Form_ (NNF)](https://en.wikipedia.org/wiki/Negation_normal_form) is a boolean expression only made of boolean variables, and the $\lnot$, $\land$ and $\lor$ operators, and where the $\lnot$ operators are only applied to a boolean variable.
@@ -149,3 +153,7 @@ We replace the $\lnot$ expression with its equivalent:
 | $\lnot(A \oplus B)$   | $(A \lor \lnot B) \land (\lnot A \lor B)$ |
 | $\lnot(A \implies B)$ | $A \land \lnot B$                         |
 | $\lnot(A \iff B)$     | $(A \lor B) \land (\lnot A \lor \lnot B)$ |
+
+---
+
+[<<< Exercise 04 - Truth table](../ex04) --- [Exercise 06 - Conjunctive Normal Form >>>](../ex06)
