@@ -49,8 +49,7 @@ With arguments it will loop over argument and successively treat them."
 				  (tail (cdr args)))
 			  (progn (conjunctive-normal-form-example head)
 					 (main-rec tail)))))
-    (progn
-      (conjunctive-normal-form-example "AB^CD>="))))
+    (conjunctive-normal-form-example "AB^CD>=")))
 
 (provide 'main)
 
