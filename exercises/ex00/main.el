@@ -21,7 +21,7 @@
 ;; receive a natural number.
 
 (defun adder-example (a b)
-  "Demonstrate adder with the provided parameters."
+  "Demonstrate adder with parameters A and B."
   (message
    (format "Calling adder with parameters %s and %s resulted in: %s."
 	   a
@@ -31,6 +31,7 @@
 	     (wrong-type-argument (format "%s: %s" (car var) (cdr var)))))))
 
 (defun main ()
+  "Run all the adder examples."
   (adder-example 0 0)
   (adder-example 0 1)
   (adder-example 1 0)

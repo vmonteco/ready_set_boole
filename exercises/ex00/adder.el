@@ -13,7 +13,7 @@
 ;; - Emacs>=30 (named-let)
 
 ;; Requirements:
-(require 'ert)
+(require 'ert)							; tests framework
 
 ;;; Code:
 ;; Tool functions:
@@ -57,7 +57,7 @@
 			   (nextcf (getcf bit1 bit2 cf))
 			   (currentresultbit (getresbit bit1 bit2 cf))
 			   (rest (adder-rec rightshiftednum1 rightshiftednum2 nextcf)))
-	      ;; Local variable containing left shifting ot the rest by 1
+	      ;; Local variable containing left shifting of the rest by 1
 	      ;; bit.
 	      (let ((leftshiftedrest (lsh rest 1)))
 			;; Checking if the current bit is 1.
