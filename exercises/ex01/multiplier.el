@@ -25,12 +25,15 @@
 	(signal 'wrong-type-argument
 			(format "Received %s and %s but expecting only natural numbers"
 					natnum1 natnum2)))
-  ;; We only check natnum1 once because if it's not 0 at the start,
+  ;; We only check NATNUM1 once because if it's not 0 at the start,
   ;; it never will be after during recursion (it will be left-shifted).
+  ;; We will "loop" over NATNUM2's successive right-shifted values.
+  ;; On each step we will (on the relevant cases) add the value of NATNUM1.
   (if (nonzerop natnum1)
 	  (named-let multiplier-rec ((natnum1 natnum1) (natnum2 natnum2))
-		;; We however check natnum2 at each step because it's
+		;; We however check NATNUM2 at each step because it's
 		;; right-shifted.
+		;; This is basically the recursion's end condition.
 		(if (nonzerop natnum2)
 			(let* ((curbit (nonzerop (logand natnum2 1)))
 				   (rest (multiplier-rec (lsh natnum1 1) (lsh natnum2 -1))))

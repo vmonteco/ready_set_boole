@@ -18,7 +18,7 @@
 ;; receive a natural number.
 
 (defun multiplier-example (a b)
-  "Demonstrate mutliplier with the provided parameters."
+  "Demonstrate mutliplier with operands A and B."
   (message
    (format "Calling multiplier with parameters %s and %s resulted in: %s."
 		   a
@@ -28,6 +28,7 @@
 			 (wrong-type-argument (format "%s: %s" (car var) (cdr var)))))))
 
 (defun main ()
+  "Run all the examples for the defense."
   (multiplier-example 0 0)
   (multiplier-example 0 1)
   (multiplier-example 1 0)
