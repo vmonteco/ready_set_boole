@@ -57,3 +57,12 @@ n | (n+1)th bit | nth bit | XOR(nth, (n+1)th) | Gray code
 3 |           0 |       1 |                 1 |         1 
 2 |           1 |       1 |                 0 |         0 
 1 |           1 |       0 |                 1 |         1 
+
+This can be done recursively (this was my old implementation, see commit 80c66ed0de8d7cb902b0bcdcd6a0ea7b656334f7).
+
+But something like:
+```elisp
+(defun gray-code ((natnum natnum))
+	(logxor (lsh natnum -1) natnum))
+```
+also works and is even simpler.

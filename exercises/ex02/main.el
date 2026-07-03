@@ -6,39 +6,66 @@
 
 ;;; main.el --- A main program to demonstrate gray-code.
 
-;; Edit load-path to make gray-code.el usable from here.
-(add-to-list 'load-path (file-name-directory (file-truename load-file-name)))
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require.
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
 
 ;; Requiring gray-code.el:
 (require 'gray-code)
+(require 'tools)
 
 ;;; Code:
 (defun gray-code-example (a e)
   "Demonstrate function gray-code.  \
 A is the integer to pass to gray-code.  \
 E is the expected return value."
-  (message
-   (format "Calling gray-code with %s results in: %s (exp: %s)."
-		   a
-		   (gray-code a)
-		   e)))
+  (let* ((a-binstr (natnum-to-binstr a))
+		 (a-graycode (gray-code a))
+		 (a-graycode-binstr (natnum-to-binstr a-graycode))
+		 (e-binstr (natnum-to-binstr e)))
+	(message
+	 (format "Calling gray-code with %s (%s) results in: %s (%s) (exp: %s (%s))."
+			 a
+			 a-binstr
+			 a-graycode
+			 a-graycode-binstr
+			 e
+			 e-binstr))))
 
 (defun main ()
-  (gray-code-example 0 0)
-  (gray-code-example 1 1)
-  (gray-code-example 2 3)
-  (gray-code-example 3 2)
-  (gray-code-example 4 6)
-  (gray-code-example 5 7)
-  (gray-code-example 6 5)
-  (gray-code-example 7 4)
-  (gray-code-example 8 12)
-  (gray-code-example 9 13)
-  (gray-code-example 10 15)
-  (gray-code-example 11 14)
-  (gray-code-example 12 10)
-  (gray-code-example 13 11)
-  (gray-code-example 14 9)
-  (gray-code-example 15 8))
+  "Running demo examples."
+  (gray-code-example #b00000 #b00000)
+  (gray-code-example #b00001 #b00001)
+  (gray-code-example #b00010 #b00011)
+  (gray-code-example #b00011 #b00010)
+  (gray-code-example #b00100 #b00110)
+  (gray-code-example #b00101 #b00111)
+  (gray-code-example #b00110 #b00101)
+  (gray-code-example #b00111 #b00100)
+  (gray-code-example #b01000 #b01100)
+  (gray-code-example #b01001 #b01101)
+  (gray-code-example #b01010 #b01111)
+  (gray-code-example #b01011 #b01110)
+  (gray-code-example #b01100 #b01010)
+  (gray-code-example #b01101 #b01011)
+  (gray-code-example #b01110 #b01001)
+  (gray-code-example #b01111 #b01000)
+  (gray-code-example #b10000 #b11000)
+  (gray-code-example #b10001 #b11001)
+  (gray-code-example #b10010 #b11011)
+  (gray-code-example #b10011 #b11010)
+  (gray-code-example #b10100 #b11110)
+  (gray-code-example #b10101 #b11111)
+  (gray-code-example #b10110 #b11101)
+  (gray-code-example #b10111 #b11100)
+  (gray-code-example #b11000 #b10100)
+  (gray-code-example #b11001 #b10101)
+  (gray-code-example #b11010 #b10111)
+  (gray-code-example #b11011 #b10110)
+  (gray-code-example #b11100 #b10010)
+  (gray-code-example #b11101 #b10011)
+  (gray-code-example #b11110 #b10001)
+  (gray-code-example #b11111 #b10000))
 
 ;;; main.el ends here

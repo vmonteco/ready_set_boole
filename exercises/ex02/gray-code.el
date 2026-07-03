@@ -6,6 +6,11 @@
 
 ;;; gray_code.el --- Converts integer to its Gray code equivalent.
 
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require.
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
+
 ;;; Commentary:
 ;; Gray code can be computed recursively:
 ;; For any natural integer n:
@@ -19,44 +24,23 @@
 
 ;; Requirements:
 (require 'ert)
+(require 'tools)
 
 ;;; Code:
 ;; Tool functions:
-(defun nonzerop (number)
-  "Negation of function zerop on NUMBER."
-  (not (zerop number)))
-
 ;; gray_code function.
 (defun gray-code (natnum)
   "Return Gray code of NATNUM."
   ;; Type checking (both numbers must be natural fixnums).
   (unless (and (natnump natnum))
 	(signal 'wrong-type-argument
-			(format "Received %s but expecting an natural number" natnum)))
-  (named-let gray-code-rec ((natnum natnum))
-	;; End condition.
-	(if (nonzerop natnum)
-		(let* ((right-shifted-natnum (lsh natnum -1))
-			   ;; Initially, the states of the bits was retrieved with a
-			   ;; nonzerop, buf since it will only be used in a XOR,
-			   ;; we can just use zerop for both.
-			   (natnum-lsb (zerop (logand natnum 1)))
-			   (right-shifted-natnum-lsb
-				(zerop (logand right-shifted-natnum 1)))
-			   (rest (lsh (gray-code-rec right-shifted-natnum) 1)))
-		  (if (xor natnum-lsb right-shifted-natnum-lsb)
-			  (logior rest 1)
-			rest))
-	  0)))
+			(format "Received %s but expecting a natural number" natnum)))
+  (logxor (lsh natnum -1) natnum))
 
 ;;; Tests:
 ;; The current tests can be run by simply executing this script.
 ;; But it can also be run from the shell with the following command:
 ;; `emacs -batch -l ert -l adder.el -f ert-run-tests-batch-and-exit`
-(ert-deftest nonzerop-test ()
-  (should (nonzerop 1))
-  (should-not (nonzerop 0)))
-
 (ert-deftest gray-code-test ()
   (should (= (gray-code 00) #b00000))
   (should (= (gray-code 01) #b00001))
