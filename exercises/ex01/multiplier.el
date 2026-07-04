@@ -6,8 +6,11 @@
 
 ;;; multiplier.el --- Multiplication function based on bitwise operations.
 
-;; Edit load-path to make adder.el usable from here.
-(add-to-list 'load-path (file-name-directory (file-truename load-file-name)))
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require on libraries that
+;; aren't in a 'load-path member.
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
 
 ;;; Commentary:
 ;; We just reuse previously made adder for our multiplier.
@@ -15,6 +18,7 @@
 ;; Requirements:
 (require 'ert)							; Emacs Lisp Recursion Testing.
 (require 'adder)						; Our homemade adder.
+(require 'tools)
 
 ;;; Code:
 ;; Multiplier function:

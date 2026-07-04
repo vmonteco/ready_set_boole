@@ -6,8 +6,11 @@
 
 ;;; main.el --- A main program to demonstrate multiplier.
 
-;; Edit load-path to make multiplier.el usable from here.
-(add-to-list 'load-path (file-name-directory (file-truename load-file-name)))
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require on libraries that
+;; aren't in a 'load-path member.
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
 
 ;; Requiring multiplier.el:
 (require 'multiplier)

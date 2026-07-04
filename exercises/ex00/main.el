@@ -9,8 +9,11 @@
 
 ;;; main.el --- A main program to demonstrate adder.
 
-;; Edit load-path to make adder.el usable from here.
-(add-to-list 'load-path (file-name-directory (file-truename load-file-name)))
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require on libraries that
+;; aren't in a 'load-path member.
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
 
 ;; Requiring adder.el:
 (require 'adder)

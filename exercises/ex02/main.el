@@ -7,7 +7,8 @@
 ;;; main.el --- A main program to demonstrate gray-code.
 
 ;; Edit load-path to make dependencies usable from here.
-;; This is necessary for using 'require.
+;; This is necessary for using 'require on libraries that
+;; aren't in a 'load-path member.
 (add-to-list 'load-path
 			 (file-name-directory (file-truename load-file-name)))
 

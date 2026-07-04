@@ -12,15 +12,17 @@
 ;;   both.
 ;; - Emacs>=30 (named-let)
 
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require on libraries that
+;; aren't in a 'load-path member.
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
+
 ;; Requirements:
 (require 'ert)							; tests framework
+(require 'tools)
 
 ;;; Code:
-;; Tool functions:
-(defun nonzerop (number)
-  "Return t if NUMBER is nonzero."
-  (not (zerop number)))
-
 (defun getcf (bit1 bit2 cf)
   "Get new carry flag after binary sum of BIT1 and BIT2 given CF."
   (or (and bit1 bit2)
@@ -72,10 +74,6 @@
 ;; The current tests can be run by simply executing this script.
 ;; But it can also be run from the shell with the following command:
 ;; `emacs -batch -l ert -l adder.el -f ert-run-tests-batch-and-exit`
-(ert-deftest nonzerop-test ()
-  (should (nonzerop 1))
-  (should-not (nonzerop 0)))
-
 (ert-deftest getcf-test ()
   (should-not (getcf nil nil nil))
   (should-not (getcf nil nil t))
