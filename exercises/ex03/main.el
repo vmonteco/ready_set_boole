@@ -6,8 +6,11 @@
 
 ;;; main.el --- Demonstrate eval-formula.
 
-;; Edit load-path to make eval-formula.el usable from here.
-(add-to-list 'load-path (file-name-directory (file-truename load-file-name)))
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require on libraries that
+;; aren't in a 'load-path member.
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
 
 ;; Requirements:
 (require 'eval-formula)
@@ -23,6 +26,7 @@
 			 ('invalid-formula-error (format "%s: %s" (car var) (cdr var)))))))
 
 (defun main ()
+  "Run demo examples."
   (eval-formula-example "0")
   (eval-formula-example "1")
   (eval-formula-example "0!")
