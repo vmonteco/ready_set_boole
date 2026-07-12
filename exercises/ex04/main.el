@@ -15,7 +15,8 @@
 ;;; Code:
 (defun print-truth-table-example (formula)
   "Demonstrate eval-formula on FORMULA."
-  (message (format "For the formula %s, print-truth-table output is:\n" formula))
+  (message (format "For the formula %s, print-truth-table output is:\n"
+				   formula))
   (condition-case var
 	  (print-truth-table formula)
 	('invalid-formula-error (message (format "%s: %s" (car var) (cdr var))))))
@@ -31,6 +32,8 @@ With arguments it will loop over argument and successively treat them."
 			  (progn (print-truth-table-example head)
 					 (main-rec tail)))))
 	(progn
+	  (print-truth-table-example "0")
+	  (print-truth-table-example "1")
 	  (print-truth-table-example "A")
 	  (print-truth-table-example "B")
 	  (print-truth-table-example "A!")
@@ -39,6 +42,7 @@ With arguments it will loop over argument and successively treat them."
 	  (print-truth-table-example "AB^")
 	  (print-truth-table-example "AB>")
 	  (print-truth-table-example "AB=")
+	  (print-truth-table-example "AB=C|")
 	  (print-truth-table-example "")
 	  (print-truth-table-example "AB")
 	  (print-truth-table-example "!")

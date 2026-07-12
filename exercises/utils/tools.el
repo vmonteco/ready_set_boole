@@ -12,6 +12,14 @@
 ;; This is just a tool function that can be used time to time for the project.
 
 ;;; Code:
+(defun bool-to-char (bool)
+  "Return char representation of BOOL."
+  (if bool ?1 ?0))
+
+(defun bool-to-str (bool)
+  "Return str representation of BOOL."
+  (format "%c" (bool-to-char bool)))
+
 (defun nonzerop (number)
   "Negation of function zerop on NUMBER."
   (not (zerop number)))
@@ -30,6 +38,14 @@
 						(if (zerop (logand 1 natnum)) "0" "1")))))))
 
 ;;; Tests:
+(ert-deftest bool-to-char-test ()
+  (should (= (bool-to-char t) ?1))
+  (should (= (bool-to-char nil) ?0)))
+
+(ert-deftest bool-to-str-test ()
+  (should (equal (bool-to-str t) "1"))
+  (should (equal (bool-to-str nil) "0")))
+
 (ert-deftest nonzerop-test ()
   (should (nonzerop 1))
   (should-not (nonzerop 0)))
