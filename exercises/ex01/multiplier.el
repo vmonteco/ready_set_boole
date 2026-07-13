@@ -9,8 +9,20 @@
 ;; Edit load-path to make dependencies usable from here.
 ;; This is necessary for using 'require on libraries that
 ;; aren't in a 'load-path member.
+
+;; Grant access to ../ex00 content:
 (add-to-list 'load-path
-			 (file-name-directory (file-truename load-file-name)))
+			 (file-name-concat
+			  (file-name-parent-directory
+			   (file-name-directory (file-truename load-file-name)))
+			  "ex00"))
+
+;; Grant access to ../utils content:
+(add-to-list 'load-path
+			 (file-name-concat
+			  (file-name-parent-directory
+			   (file-name-directory (file-truename load-file-name)))
+			  "utils"))
 
 ;;; Commentary:
 ;; We just reuse previously made adder for our multiplier.

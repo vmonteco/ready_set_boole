@@ -12,6 +12,8 @@
 ;; Edit load-path to make dependencies usable from here.
 ;; This is necessary for using 'require on libraries that
 ;; aren't in a 'load-path member.
+
+;; Add current directory (grants access to content of current directory):
 (add-to-list 'load-path
 			 (file-name-directory (file-truename load-file-name)))
 

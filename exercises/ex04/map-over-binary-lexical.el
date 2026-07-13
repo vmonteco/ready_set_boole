@@ -9,6 +9,7 @@
 ;; Requirements:
 (require 'ert)
 
+;;; Code:
 (defun make-initial-lexical-from-vars (vars)
   "Make a lexical out of VARS for eval purpose, binding every symbol to nil."
   ;; NB: list applied to a single element is equivalent to a

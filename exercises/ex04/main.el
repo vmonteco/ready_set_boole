@@ -6,8 +6,13 @@
 
 ;;; main.el --- Demonstrate print-truth-table.
 
-;; Edit load-path to make print-truth-table.el usable from here.
-(add-to-list 'load-path (file-name-directory (file-truename load-file-name)))
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require on libraries that
+;; aren't in a 'load-path member.
+
+;; Grant access to current directory content:
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
 
 ;; Requirements:
 (require 'print-truth-table)
