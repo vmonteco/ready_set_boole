@@ -29,58 +29,18 @@
 
 ;; Requirements:
 (require 'tools)
+(require 'boolexp)
 (require 'make-table)
 (require 'map-over-binary-lexical)
-(require 'string-to-exps)
+(require 'vars-from-boolexps)
 (require 'ert)
 
 ;;; Code:
 ;; Defining error type to use:
 (define-error 'invalid-formula-error "Invalid formula")
 
-;; Extract vars (facts) from ELisp expression.
-(defun vars-from-exp (exp)
-  "Extract binary variables from EXP as an ordered list of unique symbols."
-  ;; If EXP is a list, apply vars-from-exp to each element.
-  (if (listp exp)
-	  ;; Loop on each on exp, successively retrieve and
-	  ;; merge recursive application of vars-from-exp on
-	  ;; each successive element.
-	  (if exp
-		  (named-let merge-res ((res-to-add (vars-from-exp (car exp)))
-								(tail-res (vars-from-exp (cdr exp))))
-			(if res-to-add
-				(merge-res
- 				 (cdr res-to-add)
-				 (named-let add-sorted-unique ((elem (car res-to-add))
-											   (list tail-res))
-				   (if list
-					   (let* ((name (symbol-name elem))
-							  (head (car list))
-							  (head-name (symbol-name head))
-							  (tail (cdr list)))
-						 (if (string-greaterp head-name name)
-							 (append (list elem)
-									 list)
-						   (if (equal head-name name)
-							   list
-							 (append (list head)
-									 (add-sorted-unique
-									  elem
-									  tail)))))
-					 (list elem))))
-			  tail-res)))
-	;; If EXP is a fact symbol, return (list EXP).
-	(if (symbolp exp)
-		(let ((name (symbol-name exp)))
-		  (if (and (length= name 1)
-				   (let ((char (aref name 0)))
-					 (and (>= char ?A)
-						  (<= char ?Z))))
-			  (list exp))))))
-
 ;; Table data generation:
-(defun make-header-data (vars)
+(defun make-truth-table-header-data (vars)
   "Build truth table header data from VARS."
   (append (mapcar #'symbol-name vars)
 		  '("=")))
@@ -93,58 +53,31 @@ The line data generated is for the lexical parameter it expects."
 	(append (mapcar (lambda (e) (bool-to-str (cdr e))) lexical)
 			(list (bool-to-str (eval exp (if (length> lexical 0) lexical t)))))))
 
-(defun make-lines-data (exp vars)
-  "Increment on VARS combinations to create truth table data for EXP."
+(defun make-truth-table-lines-data (exp vars)
+  "Increment on VARS combinations to create truth table data for EXP.
+
+VARS must include every boolvar from EXP."
   (if vars
 	  (map-over-binary-lexical (make-line-data-generator exp) vars)
 	(list (list (bool-to-str (eval exp t))))))
 
 (defun make-truth-table-data (exp vars)
   "Build truth table data from EXP and VARS."
-  (cons (make-header-data vars)
-		(make-lines-data exp vars)))
+  (cons (make-truth-table-header-data vars)
+		(make-truth-table-lines-data exp vars)))
 
 ;; Truth table building:
 (defun make-truth-table (string)
   "Make truth table string for formula STRING."
-  (let* ((exps (string-to-exps string))
-		 (length (length exps)))
-	(unless (length= exps 1)
-	  (signal 'invalid-formula-error
-			  (format "Formula %s evaluated to %d logical expressions (expected 1)"
-					  string length)))
-	(let* ((exp (car exps))
-		   (vars (vars-from-exp exp)))
-	  (make-table (make-truth-table-data exp vars)))))
+  (let* ((exp (formula-to-boolexp string))
+		 (vars (vars-from-boolexp exp)))
+	(make-table (make-truth-table-data exp vars))))
 
 (defun print-truth-table (string)
   "Display truth table for formula STRING."
   (message (make-truth-table string)))
 
 ;; Tests:
-(ert-deftest vars-from-exp-test ()
-  (should (equal (vars-from-exp 'nil) ()))
-  (should (equal (vars-from-exp 't) ()))
-  (should (equal (vars-from-exp 'A) (list 'A)))
-  (should (equal (vars-from-exp '(not A)) (list 'A)))
-  (should (equal (vars-from-exp '(and A A)) (list 'A)))
-  (should (equal (vars-from-exp '(and A B)) (list 'A 'B)))
-  (should (equal (vars-from-exp '(and B A)) (list 'A 'B)))
-  (should (equal (vars-from-exp '(or A A)) (list 'A)))
-  (should (equal (vars-from-exp '(or A B)) (list 'A 'B)))
-  (should (equal (vars-from-exp '(or B A)) (list 'A 'B)))
-  (should (equal (vars-from-exp '(xor A A)) (list 'A)))
-  (should (equal (vars-from-exp '(xor A B)) (list 'A 'B)))
-  (should (equal (vars-from-exp '(xor B A)) (list 'A 'B)))
-  (should (equal (vars-from-exp '(not (and A (not A)))) (list 'A)))
-  (should (equal (vars-from-exp '(not (and A (not B)))) (list 'A 'B)))
-  (should (equal (vars-from-exp '(not (and B (not A)))) (list 'A 'B)))
-  (should (equal (vars-from-exp '(not (xor A A))) (list 'A)))
-  (should (equal (vars-from-exp '(not (xor A B))) (list 'A 'B)))
-  (should (equal (vars-from-exp '(not (xor B A))) (list 'A 'B)))
-  (should (equal (vars-from-exp '(not (and (and (not A) B) (not (or C D)))))
-				 (list 'A 'B 'C 'D))))
-
 (ert-deftest make-truth-table-test ()
   ;; Applying on simple expression without variables:
   (should (equal (make-truth-table "0")

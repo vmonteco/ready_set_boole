@@ -6,8 +6,21 @@
 
 ;;; main.el --- Demonstrate print-truth-table.
 
-;; Edit load-path to make print-truth-table.el usable from here.
-(add-to-list 'load-path (file-name-directory (file-truename load-file-name)))
+;; Edit load-path to make dependencies usable from here.
+;; This is necessary for using 'require on libraries that
+;; aren't in a 'load-path member.
+
+;; Grant access to current directory content:
+(add-to-list 'load-path
+			 (file-name-directory (file-truename load-file-name)))
+
+;; Grand access to ../ex04 content:
+(add-to-list 'load-path
+			 (file-name-concat
+			  (file-name-parent-directory
+			   (file-name-directory
+				(file-truename load-file-name)))
+			  "ex04"))
 
 ;; Requirements:
 (require 'negation-normal-form)
@@ -34,11 +47,11 @@
 With arguments it will loop over argument and successively treat them."
   (if (length> command-line-args-left 0)
       (named-let main-rec ((args command-line-args-left))
-	(if args
-	    (let ((head (car args))
-		  (tail (cdr args)))
-	      (progn (negation-normal-form-example head)
-		     (main-rec tail)))))
+		(if args
+			(let ((head (car args))
+				  (tail (cdr args)))
+			  (progn (negation-normal-form-example head)
+					 (main-rec tail)))))
     (progn
       (negation-normal-form-example "AB!")
       ;; Bugs:
