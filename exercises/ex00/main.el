@@ -1,11 +1,5 @@
-#!/usr/bin/env nix-shell
+#!/usr/bin/env -S emacs -f main -Q --script
 ;;; -*- lexical-binding: t -*-
-#! nix-shell -i "emacs -f main -Q --script" --pure
-#! nix-shell -p emacs
-#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/a0374025a863d007d98e3297f6aa46cc3141c2f0.tar.gz
-
-
-;; #! nix-shell --quiet
 
 ;;; main.el --- A main program to demonstrate adder.
 
