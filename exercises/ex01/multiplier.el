@@ -1,8 +1,5 @@
-#!/usr/bin/env nix-shell
+#!/usr/bin/env -S emacs -l ert -f ert-run-tests-batch-and-exit -Q --script
 ;;; -*- lexical-binding: t -*-
-#! nix-shell -i "emacs -l ert -f ert-run-tests-batch-and-exit -Q --script" --pure
-#! nix-shell -p emacs
-#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/a0374025a863d007d98e3297f6aa46cc3141c2f0.tar.gz
 
 ;;; multiplier.el --- Multiplication function based on bitwise operations.
 
@@ -26,6 +23,7 @@
 
 ;;; Commentary:
 ;; We just reuse previously made adder for our multiplier.
+;; But we need the operands to have a fixed width for constant complexity.
 
 ;; Requirements:
 (require 'ert)							; Emacs Lisp Recursion Testing.
@@ -34,26 +32,27 @@
 
 ;;; Code:
 ;; Multiplier function:
-(defun multiplier (natnum1 natnum2)
-  "Return product of NATNUM1 and NATNUM2."
+(defun multiplier (fixnum1 fixnum2)
+  "Return product of FIXNUM1 and FIXNUM2."
   ;; Checking arguments types.
-  (unless (and (natnump natnum1) (natnump natnum2))
+  (unless (and (and (fixnump fixnum1) (fixnump fixnum2))
+			   (and (natnump fixnum1) (natnump fixnum2)))
 	(signal 'wrong-type-argument
-			(format "Received %s and %s but expecting only natural numbers"
-					natnum1 natnum2)))
-  ;; We only check NATNUM1 once because if it's not 0 at the start,
+			(format "Received %s and %s but expecting only fixed-width natural numbers"
+					fixnum1 fixnum2)))
+  ;; We only check FIXNUM1 once because if it's not 0 at the start,
   ;; it never will be after during recursion (it will be left-shifted).
-  ;; We will "loop" over NATNUM2's successive right-shifted values.
-  ;; On each step we will (on the relevant cases) add the value of NATNUM1.
-  (if (nonzerop natnum1)
-	  (named-let multiplier-rec ((natnum1 natnum1) (natnum2 natnum2))
-		;; We however check NATNUM2 at each step because it's
+  ;; We will "loop" over FIXNUM2's successive right-shifted values.
+  ;; On each step we will (on the relevant cases) add the value of FIXNUM1.
+  (if (nonzerop fixnum1)
+	  (named-let multiplier-rec ((fixnum1 fixnum1) (fixnum2 fixnum2))
+		;; We however check FIXNUM2 at each step because it's
 		;; right-shifted.
 		;; This is basically the recursion's end condition.
-		(if (nonzerop natnum2)
-			(let* ((curbit (nonzerop (logand natnum2 1)))
-				   (rest (multiplier-rec (lsh natnum1 1) (lsh natnum2 -1))))
-			  (if curbit (adder natnum1 rest) rest))
+		(if (nonzerop fixnum2)
+			(let* ((curbit (nonzerop (logand fixnum2 1)))
+				   (rest (multiplier-rec (lsh fixnum1 1) (lsh fixnum2 -1))))
+			  (if curbit (adder fixnum1 rest) rest))
 		  0))
 	0))
 
