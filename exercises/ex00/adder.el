@@ -40,7 +40,7 @@
 		(natnum1-or-natnum2 (logior natnum1 natnum2))
 		(natnum1-xor-natnum2 (logxor natnum1 natnum2)))
 	;; Basically a local recursive function
-	(cl-labels ((compute-generate-and-propagate (depth)
+	(cl-labels ((compute-carry-and-propagate (depth)
 				  ;; This condition is the end condition for recursion.
 				  ;; We just check the number of steps against the overall
 				  ;; size of operands.
@@ -49,20 +49,20 @@
 				  (if (> (lsh natnum1-or-natnum2 (- depth)) 0)
 					  ;; If we need to go deeper, we do the recursive call and
 					  ;; bind its returned values to several local variables.
-					  (cl-destructuring-bind ( generate
+					  (cl-destructuring-bind ( carry
 											   propagate
 											   group-width)
-						  (compute-generate-and-propagate (lsh depth 1))
+						  (compute-carry-and-propagate (lsh depth 1))
 						;; This mask is for avoiding the lower bits to get
 						;; "neutralized".
 						(let ((lower-bits-mask
 							   (lognot (lsh (lognot 0) group-width))))
 						  ;; The returned list of values
 						  (list
-						   ;; Generate
-						   (logior (logand (lsh generate group-width)
+						   ;; Carry
+						   (logior (logand (lsh carry group-width)
 										   propagate)
-								   generate)
+								   carry)
 						   ;; Propagate
 						   (logand (logior (lsh propagate group-width)
 										   lower-bits-mask)
@@ -70,14 +70,14 @@
 						   ;; Group width
 						   (lsh group-width 1))))
 					;; Initial (deepest) returned list of values
-					(list natnum1-and-natnum2 ; Initial generate
+					(list natnum1-and-natnum2 ; Initial carry
 						  natnum1-xor-natnum2 ; Initial propagate
 						  1))))				  ; Initial group width
-	  (cl-destructuring-bind ( generate
+	  (cl-destructuring-bind ( carry
 							   propagate
 							   group-width)
-		  (compute-generate-and-propagate 1)
-		(logxor natnum1-xor-natnum2 (lsh generate 1))))))
+		  (compute-carry-and-propagate 1)
+		(logxor natnum1-xor-natnum2 (lsh carry 1))))))
 
 
 ;;; Tests:
