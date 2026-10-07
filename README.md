@@ -35,10 +35,11 @@ docker run --rm --mount type=bind,src=$(pwd)/exercises,dst=/app -ti rsb
 `-v`/`--volume` and `--mount` options aren't absolutely necessary but would permit to modify the files from the host on the fly if necessary on defense. If ommitted, the content of `/app` will default to the content of `./exercises` at the time of the build.
 
 ## Exercises:
-- [Exercise 00: Adder](exercises/ex00)
-- [Exercise 00: Multiplier](exercises/ex01)
-- [Exercise 02: Gray code](exercises/ex02)
-- [Exercise 03: Boolean evaluation](exercises/ex03)
+- [Exercise 00 - Adder](exercises/ex00)
+- [Exercise 01 - Multiplier](exercises/ex01)
+- [Exercise 02 - Gray code](exercises/ex02)
+- [Exercise 03 - Boolean evaluation](exercises/ex03)
+- [Exercise 04 - Truth table](exercises/ex04)
 
 ## Explanations on GNU Emacs and Emacs-Lisp:
 Elisp (Emacs-Lisp) is a dialect specific to GNU-Emacs, typically interpreted by Emacs itself.
