@@ -83,13 +83,13 @@
 				;; then not operators cancel each other.
 				(if (eq subexp-symbol 'not)
 					(NNFexp subexp-op1)	; We had `(not (not subexp-op1))`.
-				  ;; If it's not a not it's a binary operator expression.
+				  ;; If it isn't a not it's a binary operator expression.
 				  ;; For each case, we can get rid of the outer `not` by
 				  ;; changing the form to its equivalent negation.
 				  ;; (We move the not deeper).
 				  ;; We don't care about convertir xor/implies/equivalent
 				  ;; yet. That will be done by calling NNFexp recursively.
-				  (let ((subexp-op2 (car (cdr (cdr op1)))))
+				  (let ((subexp-op2 (caddr op1)))
 					(pcase subexp-symbol
 					  ('and (NNFexp (list 'or
 										  (list 'not subexp-op1)
@@ -97,13 +97,23 @@
 					  ('or (NNFexp (list 'and
 										 (list 'not subexp-op1)
 										 (list 'not subexp-op2))))
-					  ('xor (NNFexp (list 'equivalent subexp-op1 subexp-op2)))
+					  ('xor (NNFexp (list 'and
+										  (list 'or
+												subexp-op1
+												(list 'not subexp-op2))
+										  (list 'or
+												(list 'not subexp-op1)
+												subexp-op2))))
 					  ('implies (NNFexp (list 'and
 											  subexp-op1
 											  (list 'not subexp-op2))))
-					  ('equivalent (NNFexp (list 'xor
-												 subexp-op1
-												 subexp-op2)))))))))
+					  ('equivalent (NNFexp (list 'and
+												 (list 'or
+													   subexp-op1
+													   subexp-op2)
+												 (list 'or
+													   (list 'not subexp-op1)
+													   (list 'not subexp-op2)))))))))))
 		;; If it's not a notexp, a boolvar or a boolval, then it's a boolexp
 		;; with a binary operator as car.
 		(let ((op2 (caddr boolexp)))

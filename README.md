@@ -40,6 +40,7 @@ docker run --rm --mount type=bind,src=$(pwd)/exercises,dst=/app -ti rsb
 - [Exercise 02 - Gray code](exercises/ex02)
 - [Exercise 03 - Boolean evaluation](exercises/ex03)
 - [Exercise 04 - Truth table](exercises/ex04)
+- [Exercise 05 - Negation Normal Form](exercises/ex05)
 
 ## Explanations on GNU Emacs and Emacs-Lisp:
 Elisp (Emacs-Lisp) is a dialect specific to GNU-Emacs, typically interpreted by Emacs itself.
