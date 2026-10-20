@@ -70,12 +70,14 @@ boolean value as its cdr for each element e of VARS."
 Return non-nil otherwise.
 
 Stops evaluation when FUNCTION returns nil for one of the combinations of VARS."
-  (named-let check-all-combinations-rec
-	  ((lexical (make-initial-lexical-from-vars vars)))
-	(let ((current-result (funcall function lexical)))
-	  (if (can-increment-lexical-p lexical)
-		  (and current-result (check-all-combinations-rec (increment-lexical lexical)))
-		current-result))))
+  (if vars
+	  (named-let check-all-combinations-rec
+		  ((lexical (make-initial-lexical-from-vars vars)))
+		(let ((current-result (funcall function lexical)))
+		  (if (can-increment-lexical-p lexical)
+			  (and current-result (check-all-combinations-rec (increment-lexical lexical)))
+			current-result)))
+	(funcall function nil)))
 
 (defun map-over-binary-lexical (function vars)
   "Map on every binary combination derived from VARS applying FUNCTION.

@@ -1,4 +1,4 @@
-#!/usr/bin/env -S emacs -l ert ert-ruun-tests-batch-and-exit -Q --script
+#!/usr/bin/env -S emacs -l ert -f ert-run-tests-batch-and-exit -Q --script
 ;;; -*- lexical-binding: t -*-
 
 ;;; vars-from-boolexps.el --- Extract boolean variables from boolexps.

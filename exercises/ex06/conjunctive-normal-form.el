@@ -1,7 +1,7 @@
 #!/usr/bin/env -S emacs -l ert -f ert-run-tests-batch-and-exit -Q --script
 ;;; -*- lexical-binding: t -*-
 
-;;; conjunctive-normal-form --- Rewrite formulas to their conjunctive normal form.
+;;; conjunctive-normal-form.el --- Rewrite formulas to their conjunctive normal form.
 
 ;; Edit load-path to make dependencies usable from here.
 ;; This is necessary for using 'require on libraries that
@@ -47,9 +47,6 @@
 	  (and (notexpp boolexp)
 		   (boolvarp (cadr boolexp)))))
 
-(defun simplify-CNFexp (CNF-expression)
-  CNF-expression)
-
 (defun prettify-CNFexp (CNF-expression)
   "Re-organize a CNF expression to make it clearer at display."
   (cl-labels ((prettify-CNF-andexp (exp)
@@ -82,106 +79,116 @@
 						right))))
 	(prettify-CNF-andexp CNF-expression)))
 
-
 ;; Modify expression:
 (defun CNFexp (boolexp)
   "Modify BOOLEXP to one of its CNF forms."
-  (simplify-CNFexp
-   (prettify-CNFexp
-	(named-let CNFexp-rec ((boolexp (NNFexp boolexp)))
-	  (if (or (notexpp boolexp)
-			  (boolvarp boolexp)
-			  (boolvalp boolexp))
-		  boolexp
-		(let ((CNFop1 (CNFexp-rec (cadr boolexp)))
-			  (CNFop2 (CNFexp-rec (caddr boolexp))))
-		  (if (andexpp boolexp)
-			  (list 'and CNFop1 CNFop2)
-			;; Here, we know that boolexp is an orexp.
-			;; If the first operand is an andexp, we distribute.
-			;; NB: Do we need to distribute both if both are andexps?
-			;; Since if we distribute the first one, it turns into an and.
-			;; Or does it change something deeper in an AND that should then be brought higher?
-			;; NB-bis: Since CNFop1 and CNFop2 are the result of CNFexp-rec, they're already
-			;; CNF. Which means that if there are andexps in their trees, they're already top-level.
-			;; (AB).C+DE<=>(AB+DE).(C+DE)
-			;; This implies that now a subexpression isn't a CNF anymore. We have to re-run CNFexp
-			;; on it.
-			(if (andexpp CNFop1)
-				(list 'and
-					  (CNFexp-rec (list 'or
-										(cadr CNFop1)
-										CNFop2))
-					  (CNFexp-rec (list 'or
-										(caddr CNFop1)
-										CNFop2)))
-			  (if (andexpp CNFop2)
-				  (list 'and
-						(CNFexp-rec (list 'or
-										  CNFop1
-										  (cadr CNFop2)))
-						(CNFexp-rec (list 'or
-										  CNFop1
-										  (caddr CNFop2))))
-				boolexp)))))))))
+  (prettify-CNFexp
+   (named-let CNFexp-rec ((boolexp (NNFexp boolexp)))
+	 (if (or (notexpp boolexp)
+			 (boolvarp boolexp)
+			 (boolvalp boolexp))
+		 boolexp
+	   (let ((CNFop1 (CNFexp-rec (cadr boolexp)))
+			 (CNFop2 (CNFexp-rec (caddr boolexp))))
+		 (if (andexpp boolexp)
+			 (list 'and CNFop1 CNFop2)
+		   ;; Here, we know that boolexp is an orexp.
+		   ;; If the first operand is an andexp, we distribute.
+		   ;; NB: Do we need to distribute both if both are andexps?
+		   ;; Since if we distribute the first one, it turns into an and.
+		   ;; Or does it change something deeper in an AND that should then be brought higher?
+		   ;; NB-bis: Since CNFop1 and CNFop2 are the result of CNFexp-rec, they're already
+		   ;; CNF. Which means that if there are andexps in their trees, they're already top-level.
+		   ;; (AB).C+DE<=>(AB+DE).(C+DE)
+		   ;; This implies that now a subexpression isn't a CNF anymore. We have to re-run CNFexp
+		   ;; on it.
+		   (if (andexpp CNFop1)
+			   (list 'and
+					 (CNFexp-rec (list 'or
+									   (cadr CNFop1)
+									   CNFop2))
+					 (CNFexp-rec (list 'or
+									   (caddr CNFop1)
+									   CNFop2)))
+			 (if (andexpp CNFop2)
+				 (list 'and
+					   (CNFexp-rec (list 'or
+										 CNFop1
+										 (cadr CNFop2)))
+					   (CNFexp-rec (list 'or
+										 CNFop1
+										 (caddr CNFop2))))
+			   boolexp))))))))
 
 ;; conjunctive-normal-form:
 (defun conjunctive-normal-form (formula)
-  "Rewrite FORMULA to its conjunctive normal form."
+  "Rewrite FORMULA to one of its conjunctive normal form."
   (boolexp-to-formula (CNFexp (formula-to-boolexp formula))))
 
 ;;; Tests:
-(ert-deftest CNFexpp-test ()
-  ;; We define boolean values as valid CNF.
-  (should (CNFexpp (formula-to-boolexp "1")))
-  (should (CNFexpp (formula-to-boolexp "0")))
+(ert-deftest CNFexpp ()
+  (let ((CNF-formulas '( "0"			; We define boolvals as valid CNFs.
+						 "1"
+						 "A"
+						 "A!"
+						 "AB|"
+						 "AB&"
+						 "A!B!|"
+						 "A!B!&"
+						 "AB|CD|&"
+						 "A!B|C&"
+						 "A!B!|CD||"
+						 "A!B!|CD|&"
+						 "A!B!&CD|&"))
 
-  (should (CNFexpp (formula-to-boolexp "A")))
-  (should (CNFexpp (formula-to-boolexp "A!")))
-  (should (CNFexpp (formula-to-boolexp "AB|")))
-  (should (CNFexpp (formula-to-boolexp "AB&")))
+		(not-CNF-formulas '( "0!"
+							 "1!"
+							 "0!!"
+							 "1!!"
+							 "A!!"
+							 "AB^"
+							 "AB>"
+							 "AB="
+							 "AB|!"
+							 "A0|"
+							 "1B&"
+							 "AB&!"
+							 "AB&CD&|"
+							 "A!B!|!CD|&"
+							 "A!B!&CD||")))
+	(dolist (formula CNF-formulas)
+	  (should (CNFexpp (formula-to-boolexp formula))))
+	(dolist (formula not-CNF-formulas)
+	  (should-not (CNFexpp (formula-to-boolexp formula))))))
 
-  (should-not (CNFexpp (formula-to-boolexp "AB^")))
-  (should-not (CNFexpp (formula-to-boolexp "AB>")))
-  (should-not (CNFexpp (formula-to-boolexp "AB=")))
+(let ((formulas '( "0"
+				   "1"
+				   "A"
+				   "A!"
+				   "AB|"
+				   "AB&"
+				   "AB^"
+				   "AB="
+				   
+				   "A!B!&!CD&|"
+				   "A!B!|CD&&"
+				   "AB&!"
+				   "AB|!"
+				   "A!!"
+				   "1!"
+				   "0!"
+				   "A0&"
+				   "B1|"
+				   "AB&C|D!EF!|&!&"
+				   "AB&CD>=")))
+  (ert-deftest CNFexp ()
+	(dolist (formula formulas)
+	  (should (CNFexpp (CNFexp (formula-to-boolexp formula))))))
 
-  (should (CNFexpp (formula-to-boolexp "A!B|C&")))
-  (should (CNFexpp (formula-to-boolexp "A!B!|CD||")))
-  (should (CNFexpp (formula-to-boolexp "A!B!|CD|&")))
-  (should-not (CNFexpp (formula-to-boolexp "A!B!|!CD|&")))
-  (should (CNFexpp (formula-to-boolexp "A!B!&CD|&")))
-  (should-not (CNFexpp (formula-to-boolexp "A!B!&CD||")))
-  (should-not (CNFexpp (formula-to-boolexp "AB|!")))
-  (should-not (CNFexpp (formula-to-boolexp "AB&!")))
-  (should-not (CNFexpp (formula-to-boolexp "A!!")))
-  (should-not (CNFexpp (formula-to-boolexp "1!")))
-  (should-not (CNFexpp (formula-to-boolexp "0!")))
-  (should-not (CNFexpp (formula-to-boolexp "A0|")))
-  (should-not (CNFexpp (formula-to-boolexp "1B&"))))
-
-(ert-deftest CNFexp-test ()
-  (let ((a (CNFexp (formula-to-boolexp "0"))) ))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "0"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "1"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "A"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "A!"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB|"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB&"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB^"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB>"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB="))))
-
-  (should (CNFexpp (CNFexp (formula-to-boolexp "A!B!|!CD|&"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "A!B!&CD||"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB|!"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB&!"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "A!!"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "1!"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "0!"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "A0|"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "B1&"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB|C&D!EF!&|!|"))))
-  (should (CNFexpp (CNFexp (formula-to-boolexp "AB^CD>=")))))
+  (ert-deftest conjunctive-normal-form ()
+	(dolist (formula formulas)
+	  (should (CNFexpp (formula-to-boolexp (conjunctive-normal-form
+											formula)))))))
 
 (provide 'conjunctive-normal-form)
 ;;; conjunctive-normal-form.el ends here
