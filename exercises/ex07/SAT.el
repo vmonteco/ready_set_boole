@@ -28,9 +28,8 @@
 ;;; Code:
 (defun satisfiablep (boolexp)
   "Return non-nil if BOOLEXP is satisfiable, nil otherwise."
-  (let ((vars (vars-from-boolexp boolexp)))
-	(not (check-all-combinations (check-falseness-function-generator boolexp)
-								 vars))))
+  (not (check-all-combinations (check-falseness-function-generator boolexp)
+							   (vars-from-boolexp boolexp))))
 
 (defun SAT (formula)
   "Return non-nil if FORMULA is satisfiable, nil otherwise."
