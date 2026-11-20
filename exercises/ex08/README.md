@@ -1,4 +1,4 @@
-[<<< Exercise 07 - SAT](../ex07) --- [Index](../..) --- [Exercise 09 - Exercise 09 - Set evaluation >>>](../ex09)
+[<<< Exercise 07 - SAT](../ex07) --- [Index](../..) --- [Exercise 09 - Set evaluation >>>](../ex09)
 
 ---
 
@@ -40,4 +40,4 @@ $$C_n = \Theta(2^n) + \Theta(2^{n-1}) + ... + \Theta(4) + \Theta(2) + \Theta(1) 
 
 ---
 
-[<<< Exercise 07 - SAT](../ex07) --- [Index](../..) --- [Exercise 09 - Exercise 09 - Set evaluation >>>](../ex09)
+[<<< Exercise 07 - SAT](../ex07) --- [Index](../..) --- [Exercise 09 - Set evaluation >>>](../ex09)
