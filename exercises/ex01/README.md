@@ -1,4 +1,4 @@
-[<<< Exercise 00 - Adder](../ex00) --- [Exercise 02 - Gray code >>>](../ex02)
+[<<< Exercise 00 - Adder](../ex00) --- [Index](../..) --- [Exercise 02 - Gray code >>>](../ex02)
 
 ---
 
@@ -55,4 +55,4 @@ Let's multiply 1101 and 101:
 
 ---
 
-[<<< Exercise 00 - Adder](../ex00) --- [Exercise 02 - Gray code >>>](../ex02)
+[<<< Exercise 00 - Adder](../ex00) --- [Index](../..) --- [Exercise 02 - Gray code >>>](../ex02)

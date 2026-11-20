@@ -1,4 +1,4 @@
-[<<< Exercise 05 - Negation Normal Form](../ex05) --- [Exercise 07 - SAT >>>](../ex07)
+[<<< Exercise 05 - Negation Normal Form](../ex05) --- [Index](../..) --- [Exercise 07 - SAT >>>](../ex07)
 
 ---
 
@@ -323,4 +323,4 @@ $$AB+BC+AC$$
 
 ---
 
-[<<< Exercise 05 - Negation Normal Form](../ex05) --- [Exercise 07 - SAT >>>](../ex07)
+[<<< Exercise 05 - Negation Normal Form](../ex05) --- [Index](../..) --- [Exercise 07 - SAT >>>](../ex07)

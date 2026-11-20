@@ -1,4 +1,4 @@
-[<<< Exercise 01 - Multiplier](../ex01) --- [Exercise 03 - Boolean evaluation >>>](../ex03)
+[<<< Exercise 01 - Multiplier](../ex01) --- [Index](../..) --- [Exercise 03 - Boolean evaluation >>>](../ex03)
 
 ---
 
@@ -75,4 +75,4 @@ also works and is even simpler.
 
 ---
 
-[<<< Exercise 01 - Multiplier](../ex01) --- [Exercise 03 - Boolean evaluation >>>](../ex03)
+[<<< Exercise 01 - Multiplier](../ex01) --- [Index](../..) --- [Exercise 03 - Boolean evaluation >>>](../ex03)

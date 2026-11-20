@@ -1,4 +1,4 @@
-[<<< Exercise 03 - Boolean evaluation](../ex03) --- [Exercise 05 - Negation Normal Form >>>](../ex05)
+[<<< Exercise 03 - Boolean evaluation](../ex03) --- [Index](../..) --- [Exercise 05 - Negation Normal Form >>>](../ex05)
 
 ---
 
@@ -110,4 +110,4 @@ Therefore, the overall complexity is $O(2^n)$.
 
 ---
 
-[<<< Exercise 03 - Boolean evaluation](../ex03) --- [Exercise 05 - Negation Normal Form >>>](../ex05)
+[<<< Exercise 03 - Boolean evaluation](../ex03) --- [Index](../..) --- [Exercise 05 - Negation Normal Form >>>](../ex05)

@@ -1,4 +1,4 @@
-[<<< Exercise 06 - Conjunctive Normal Form](../ex06) --- [Exercise 08 - Powerset >>>](../ex08)
+[<<< Exercise 06 - Conjunctive Normal Form](../ex06) --- [Index](../..) --- [Exercise 08 - Powerset >>>](../ex08)
 
 ---
 
@@ -35,4 +35,4 @@ Therefore following the reasoning already exposed in [Exercise 04 - Truth table]
 
 ---
 
-[<<< Exercise 06 - Conjunctive Normal Form](../ex06) --- [Exercise 08 - Powerset >>>](../ex08)
+[<<< Exercise 06 - Conjunctive Normal Form](../ex06) --- [Index](../..) --- [Exercise 08 - Powerset >>>](../ex08)

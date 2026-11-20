@@ -1,4 +1,4 @@
-[<<< Exercise 02 - Gray code](../ex02) --- [Exercise 04 - Truth table >>>](../ex04)
+[<<< Exercise 02 - Gray code](../ex02) --- [Index](../..) --- [Exercise 04 - Truth table >>>](../ex04)
 
 ---
 
@@ -41,4 +41,4 @@ Initially, the stored booleans list is empty.
 
 ---
 
-[<<< Exercise 02 - Gray code](../ex02) --- [Exercise 04 - Truth table >>>](../ex04)
+[<<< Exercise 02 - Gray code](../ex02) --- [Index](../..) --- [Exercise 04 - Truth table >>>](../ex04)

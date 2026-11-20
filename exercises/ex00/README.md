@@ -1,4 +1,4 @@
-[Exercise 01 - Multiplier >>>](../ex01)
+[Index](../..) --- [Exercise 01 - Multiplier >>>](../ex01)
 
 ---
 
@@ -379,4 +379,4 @@ Here's the initial situation:
 
 ---
 
-[Exercise 01 - Multiplier >>>](../ex01)
+[Index](../..) --- [Exercise 01 - Multiplier >>>](../ex01)

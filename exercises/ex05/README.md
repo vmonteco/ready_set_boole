@@ -1,4 +1,4 @@
-[<<< Exercise 04 - Truth table](../ex04) --- [Exercise 06 - Conjunctive Normal Form >>>](../ex06)
+[<<< Exercise 04 - Truth table](../ex04) --- [Index](../..) --- [Exercise 06 - Conjunctive Normal Form >>>](../ex06)
 
 ---
 
@@ -156,4 +156,4 @@ We replace the $\lnot$ expression with its equivalent:
 
 ---
 
-[<<< Exercise 04 - Truth table](../ex04) --- [Exercise 06 - Conjunctive Normal Form >>>](../ex06)
+[<<< Exercise 04 - Truth table](../ex04) --- [Index](../..) --- [Exercise 06 - Conjunctive Normal Form >>>](../ex06)
