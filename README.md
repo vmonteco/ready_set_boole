@@ -12,7 +12,8 @@ This is my own 42's RSB project implementation in elisp (Emacs-Lisp).
 - [Exercise 06 - Conjunctive Normal Form](exercises/ex06)
 - [Exercise 07 - SAT](exercises/ex07)
 - [Exercise 08 - Powerset](exercises/ex08)
-- [Exercise 08 - Set evaluation](exercises/ex09)
+- [Exercise 09 - Set evaluation](exercises/ex09)
+- [Exercise 10 - Curve](exercises/ex10)
 
 ## GNU Emacs and Emacs-Lisp
 Elisp (Emacs-Lisp) is a dialect specific to GNU-Emacs, typically interpreted by Emacs itself.
